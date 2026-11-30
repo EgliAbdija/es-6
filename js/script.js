@@ -30,7 +30,7 @@ function eseguiAccesso() {
         "Login Successful";
       document.getElementById("messaggioAccesso").classList.remove("bg-danger");
       document.getElementById("messaggioAccesso").classList.add("bg-success");
-      return;
+     return;
     }
   }
   document.getElementById("messaggioAccesso").innerHTML =
@@ -50,4 +50,44 @@ function apriNuovaScheda(aprire){
         let everythingElse = document.getElementById("tutto").classList.remove("opacity-50")
 
     }
+}
+
+function creaAccount(){
+  let newPassword = document.getElementById("newPass").value
+  let newUsername = document.getElementById("newUser").value
+
+  for(let i=0; i < listaUtenti.length ;i++){
+
+    if( newUsername == listaUtenti[i] ){
+      if(newPassword.length > 5){
+        document.getElementById("messaggioCreato").innerHTML =
+        "Utente gia essiste";
+        document.getElementById("messaggioCreato").classList.remove("bg-success");
+        document.getElementById("messaggioCreato").classList.add("bg-danger");
+              
+        return;
+      }else{
+        document.getElementById("messaggioCreato").innerHTML =
+        "Password deve essere lungo 6 charatteri o di piu";
+        document.getElementById("messaggioCreato").classList.remove("bg-success");
+        document.getElementById("messaggioCreato").classList.add("bg-danger");
+
+        return;
+        
+      }
+    }
+
+      document.getElementById("messaggioCreato").innerHTML =
+      "Registrazione avenuto con succeso";
+      document.getElementById("messaggioCreato").classList.remove("bg-danger");
+      document.getElementById("messaggioCreato").classList.add("bg-success");
+      
+      
+  }
+  listaPassword.push(newPassword)
+      listaUtenti.push(newUsername)
+      console.log(listaUtenti)
+      console.log(listaPassword)
+      console.log(listaUtenti)
+      console.log(listaPassword)
 }
